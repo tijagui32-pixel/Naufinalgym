@@ -1,0 +1,8 @@
+{"ts":"2025-08-15T10:50:40-06:00","rid":"443efa47586c","level":"INFO","msg":"probe","ctx":[]}
+{"ts":"2025-08-15T10:50:48-06:00","rid":"1e8d6ed5ca7f","level":"INFO","msg":"request_in","ctx":{"email":"qa+1755276648172@example.com","nombre":"","origen":"http:\/\/127.0.0.1:8080\/index.php","ip":"127.0.0.1"}}
+{"ts":"2025-08-15T10:50:49-06:00","rid":"1e8d6ed5ca7f","level":"INFO","msg":"append_ok","ctx":{"updatedRange":"'Suscriptores de newsletter'!A9:F9"}}
+{"ts":"2025-08-15T11:00:29-06:00","rid":"7a47e7f5bccb","level":"INFO","msg":"request_in","ctx":{"email":"jagui06199asdasd4@gmail.com","nombre":"","origen":"http:\/\/127.0.0.1:8080\/index.php","ip":"127.0.0.1"}}
+{"ts":"2025-08-15T11:00:29-06:00","rid":"7a47e7f5bccb","level":"INFO","msg":"append_ok","ctx":{"updatedRange":"'Suscriptores de newsletter'!A10:F10"}}
+{"ts":"2025-08-15T11:00:38-06:00","rid":"a3f709ce2942","level":"WARN","msg":"invalid_email","ctx":{"email":"asdasdasd"}}
+{"ts":"2025-08-15T11:00:44-06:00","rid":"f505ae5c9dab","level":"INFO","msg":"request_in","ctx":{"email":"asdasdasd@gmail.com","nombre":"","origen":"http:\/\/127.0.0.1:8080\/index.php","ip":"127.0.0.1"}}
+{"ts":"2025-08-15T11:00:45-06:00","rid":"f505ae5c9dab","level":"INFO","msg":"append_ok","ctx":{"updatedRange":"'Suscriptores de newsletter'!A11:F11"}}

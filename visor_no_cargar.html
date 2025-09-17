@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Comparador de Progreso Corporal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      background-color: #111;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+    canvas {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      margin: 10px;
+      background: white;
+      border-radius: 8px;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧠 Comparador de Progreso Corporal</h1>
+  <p>Sube dos fotos: <strong>Semana 1</strong> y <strong>Semana Actual</strong></p>
+
+  <input type="file" id="input1" accept="image/*" />
+  <input type="file" id="input2" accept="image/*" />
+
+  <div class="container">
+    <canvas id="canvas1"></canvas>
+    <canvas id="canvas2"></canvas>
+  </div>
+
+  <script type="module">
+    import {
+      FilesetResolver,
+      PoseLandmarker,
+      DrawingUtils
+    } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3";
+
+    const canvas1 = document.getElementById("canvas1");
+    const canvas2 = document.getElementById("canvas2");
+    const ctx1 = canvas1.getContext("2d");
+    const ctx2 = canvas2.getContext("2d");
+    const drawUtils1 = new DrawingUtils(ctx1);
+    const drawUtils2 = new DrawingUtils(ctx2);
+
+    let landmarker;
+
+    async function loadModel() {
+      const fileset = await FilesetResolver.forVisionTasks(
+        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3/wasm"
+      );
+
+      landmarker = await PoseLandmarker.createFromOptions(fileset, {
+        baseOptions: {
+          modelAssetPath: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task"
+        },
+        runningMode: "IMAGE",
+        numPoses: 1
+      });
+    }
+
+    async function processImage(input, canvas, ctx, drawUtils) {
+      const file = input.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = async function () {
+          canvas.width = 360;
+          canvas.height = 360;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, 360, 360);
+
+          const result = await landmarker.detect(canvas);
+
+          if (result.landmarks && result.landmarks.length > 0) {
+            drawUtils.drawLandmarks(result.landmarks[0], {
+              radius: 3,
+              color: "#00FF00"
+            });
+            drawUtils.drawConnectors(
+              result.landmarks[0],
+              PoseLandmarker.POSE_CONNECTIONS,
+              { color: "#0f0" }
+            );
+          } else {
+            console.log("No se detectó ninguna pose.");
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    await loadModel();
+
+    document.getElementById("input1").addEventListener("change", () =>
+      processImage(input1, canvas1, ctx1, drawUtils1)
+    );
+    document.getElementById("input2").addEventListener("change", () =>
+      processImage(input2, canvas2, ctx2, drawUtils2)
+    );
+  </script>
+</body>
+</html>
+++
+
+
+//// Pendiente Fotos de sucursales, mejorar el mapa de las sucu y quitar san miguel
+validar los planes y pedir numeros de cuenta para las transferencias si quieren
+validar contaftos
+y validar la parte de Suscríbete para recibir promociones y consejos fitness:
+
+y validar todo el inicio

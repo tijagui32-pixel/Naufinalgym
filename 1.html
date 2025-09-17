@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Glow Cards Demo | Nautiluss Gym</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: #000;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .card {
+      position: relative;
+      max-width: 240px; /* ✅ Tamaño compacto */
+      margin: auto;
+      background-color: #111; /* ✅ Fondo más oscuro para más glow */
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      background: linear-gradient(-45deg, #e81cff 0%, #40c9ff 100%);
+      z-index: -10;
+      pointer-events: none;
+      transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .card::after {
+      content: "";
+      z-index: -1;
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(-45deg, #fc00ff 0%, #00dbde 100%);
+      transform: translate3d(0, 0, 0) scale(0.95);
+      filter: blur(20px);
+    }
+
+    .card:hover::after {
+      filter: blur(30px);
+    }
+
+    .card:hover::before {
+      transform: rotate(-90deg) scaleX(1.34) scaleY(0.77);
+    }
+
+    .heading {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .card ul {
+      text-align: left;
+      margin-bottom: 10px;
+    }
+
+    .nav-button {
+      align-items: center;
+      background-image: linear-gradient(144deg, #af40ff, #5b42f3 50%, #00ddeb);
+      border: 0;
+      border-radius: 8px;
+      box-shadow: rgba(151, 65, 252, 0.2) 0 15px 30px -5px;
+      box-sizing: border-box;
+      color: #ffffff;
+      display: inline-flex;
+      font-size: 14px;
+      justify-content: center;
+      line-height: 1em;
+      padding: 3px;
+      text-decoration: none;
+      user-select: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .nav-button span {
+      background-color: rgb(5, 6, 45);
+      padding: 10px 16px;
+      border-radius: 6px;
+      width: 100%;
+      height: 100%;
+      transition: 300ms;
+    }
+
+    .nav-button:hover span {
+      background: none;
+    }
+
+    .nav-button:active {
+      transform: scale(0.9);
+    }
+  </style>
+</head>
+
+<body class="py-20">
+
+  <h1 class="text-center text-4xl font-bold mb-12 text-purple-500">Demo Glow Cards Nautiluss</h1>
+
+  <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 px-4">
+
+    <!-- Card 1 -->
+    <div class="text-center">
+      <div class="card">
+        <h2 class="heading">La Cima</h2>
+        <p>$45 (2 meses) | $60 (3 meses)</p>
+        <ul class="list-disc list-inside">
+          <li>Pesas y Cardio</li>
+          <li>Baile, Spinning, Kickboxing</li>
+          <li>Instructor diario</li>
+        </ul>
+      </div>
+      <a href="#" class="nav-button mt-4 inline-block"><span>Inscribirme</span></a>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="text-center">
+      <div class="card">
+        <h2 class="heading">Paseo Venecia</h2>
+        <p>Matrícula $10 | $25/mes</p>
+        <ul class="list-disc list-inside">
+          <li>Acceso ilimitado</li>
+          <li>Pesas y Cardio</li>
+          <li>Clases grupales</li>
+        </ul>
+      </div>
+      <a href="#" class="nav-button mt-4 inline-block"><span>Inscribirme</span></a>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="text-center">
+      <div class="card">
+        <h2 class="heading">San Gabriel</h2>
+        <p>$30/mes + $5 matrícula</p>
+        <ul class="list-disc list-inside">
+          <li>Pesas, Cardio, Funcionales</li>
+          <li>Spinning, Baile, Aeróbicos</li>
+          <li>Entrenador especializado</li>
+        </ul>
+      </div>
+      <a href="#" class="nav-button mt-4 inline-block"><span>Inscribirme</span></a>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="text-center">
+      <div class="card">
+        <h2 class="heading">Terrazas</h2>
+        <p>$25 + $5 matrícula</p>
+        <ul class="list-disc list-inside">
+          <li>Pesas, Cardio, Funcionales</li>
+          <li>Spinning, Baile, Aeróbicos</li>
+          <li>Entrenador dedicado</li>
+        </ul>
+      </div>
+      <a href="#" class="nav-button mt-4 inline-block"><span>Inscribirme</span></a>
+    </div>
+
+  </div>
+
+</body>
+</html>

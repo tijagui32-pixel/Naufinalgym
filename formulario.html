@@ -1,0 +1,15 @@
+<form method="POST" action="guardar_reserva.php">
+  <label>Nombre: <input type="text" name="nombre" required></label><br>
+  <label>Email: <input type="email" name="email" required></label><br>
+  <label>Teléfono: <input type="text" name="telefono" required></label><br>
+  <label>Fecha: <input type="date" name="fecha" required></label><br>
+  <label>Hora:
+    <select name="hora">
+      <option value="08:00">08:00</option>
+      <option value="10:00">10:00</option>
+      <option value="18:00">18:00</option>
+    </select>
+  </label><br>
+  <label>Comentarios:<br><textarea name="comentarios"></textarea></label><br>
+  <button type="submit">Reservar</button>
+</form>

@@ -1,0 +1,20 @@
+# Activa reescritura y evita conflictos con MultiViews
+RewriteEngine On
+# En PROD (Railway) normalmente comentar esta línea o usar "/"
+# RewriteBase /naut/Nautilus_gym_pendiente/
+Options -MultiViews
+
+# No reescribir si el recurso existe (archivos o carpetas reales)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# 1) Compatibilidad con links viejos: /merliot.php, etc. -> sucursal.php?s=merliot
+RewriteRule ^(merliot|escalon|terrazas|paseo-venecia|san-gabriel|centro-comercial-espiritu-santo)\.php$ sucursal.php?s=$1 [L,QSA,NC]
+
+# 2) URLs bonitas: /sucursal/slug -> sucursal.php?s=slug
+RewriteRule ^sucursal/([a-z0-9-]+)/?$ sucursal.php?s=$1 [L,QSA,NC]
+
+# 3) Canonical opcional: /sucursal.php?s=slug -> /sucursal/slug
+# RewriteCond %{THE_REQUEST} \s/sucursal\.php\?s=([a-z0-9-]+) [NC]
+# RewriteRule ^ sucursal/%1? [R=301,L]
